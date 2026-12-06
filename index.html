@@ -143,7 +143,7 @@
   </style>
 </head>
 
-<body>
+  <body>
   <div class="layout-grid">
     <aside class="sidebar card">
       <div class="status-row">
@@ -316,7 +316,81 @@
             <h5>Domain Matching</h5>
             <p>Maps profiles to Data Science, Web, Android, iOS, or UI/UX tracks.</p>
           </div>
-          <div class="step-box">
+                    <div class="step-box">
             <span class="mono" style="font-size:11px;color:#2DD4BF;">STEP 04</span>
             <h5>Admin Analytics</h5>
+            <p>Displays distribution charts &amp; filters for recruiter shortlisting.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="credentials" class="two-col">
+        <div class="card">
+          <span class="mono" style="font-size:11px;color:#34D399;">PAPER PRESENTATION</span>
+          <h4>Decision-Making Framework for Gen-AI in Education</h4>
+          <p class="body-sm">
+            Reviewed and analyzed research on structured frameworks for integrating generative AI in education—evaluating pedagogical impact, ethical guardrails, and data-driven adoption strategies.
+          </p>
+        </div>
+        <div class="card">
+          <span class="mono" style="font-size:11px;color:#2DD4BF;">LEADERSHIP • 2020 – 2024</span>
+          <h4>Event Coordinator — Codigo Plataforma</h4>
+          <p class="body-sm">
+            Led a 6-volunteer team to plan, promote, and execute 4 technical events and coding competitions end-to-end, boosting campus participation and community engagement.
+          </p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const profiles = {
+      ds: {
+        score: "88", status: "Strong Shortlist Fit", domain: "Data Science", confidence: "92% Similarity Score", criteria: "12",
+        bars: { ds: 92, web: 54, and: 31, ios: 22, ui: 38 },
+        detected: "<strong>Detected Skills:</strong> Python, SQL, Pandas, Excel, Statistical Analysis",
+        missing: "<strong>Missing Criteria (2/14):</strong> Certifications & GitHub Project Links",
+        course: "→ Python for Data Analysis & SQL Certification"
+      },
+      web: {
+        score: "81", status: "Good Match • Minor Gaps", domain: "Web Development", confidence: "89% Similarity Score", criteria: "11",
+        bars: { ds: 46, web: 89, and: 42, ios: 28, ui: 64 },
+        detected: "<strong>Detected Skills:</strong> HTML, CSS, JavaScript, REST APIs, Git",
+        missing: "<strong>Missing Criteria (3/14):</strong> Backend Testing, CI/CD & Live Demo Links",
+        course: "→ Full-Stack Deployment & Automated Testing"
+      },
+      uiux: {
+        score: "76", status: "Moderate Fit • Upskill Track", domain: "UI/UX Design", confidence: "85% Similarity Score", criteria: "10",
+        bars: { ds: 29, web: 61, and: 35, ios: 30, ui: 85 },
+        detected: "<strong>Detected Skills:</strong> Wireframing, Prototyping, User Flows, Design Systems",
+        missing: "<strong>Missing Criteria (4/14):</strong> Usability Metrics, Case Study Impact & Accessibility",
+        course: "→ Data-Informed UX Research & Design Systems"
+      }
+    };
+
+    function loadProfile(key) {
+      document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('pill-' + key).classList.add('active');
+      const p = profiles[key];
+      document.getElementById('sim-score').textContent = p.score;
+      document.getElementById('sim-status').textContent = p.status;
+      document.getElementById('sim-domain').textContent = p.domain;
+      document.getElementById('sim-confidence').textContent = p.confidence;
+      document.getElementById('sim-criteria').textContent = p.criteria;
+      ['ds', 'web', 'and', 'ios', 'ui'].forEach(k => {
+        const val = p.bars[k];
+        document.getElementById('val-' + k).textContent = val + '%';
+        const bar = document.getElementById('bar-' + k);
+        bar.style.width = val + '%';
+        bar.style.background = val >= 80 ? '#10B981' : val >= 50 ? '#14B8A6' : '#64748B';
+      });
+      document.getElementById('sim-detected').innerHTML = p.detected;
+      document.getElementById('sim-missing').innerHTML = p.missing;
+      document.getElementById('sim-course').textContent = p.course;
+    }
+  </script>
+</body>
+</html>
+
+
   
