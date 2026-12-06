@@ -1,175 +1,407 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rubi Kumari — Data Science & Software Portfolio</title>
-  <script src="https://tailwindcss.com"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            obsidian: '#090D16',
-            charcoal: '#111827',
-            emeraldAccent: '#10B981',
-            tealAccent: '#14B8A6'
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    body {
-      background-color: #090D16;
-      background-image:
-        radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 45%),
-        radial-gradient(at 90% 20%, rgba(20, 184, 166, 0.08) 0px, transparent 45%);
+    :root {
+      --bg-obsidian: #090D16;
+      --bg-card: #111827;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(16, 185, 129, 0.45);
+      --emerald: #10B981;
+      --emerald-light: #34D399;
+      --teal: #14B8A6;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --amber: #FBBF24;
+      --rose: #FB7185;
     }
-    .bento-card {
-      background-color: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 90% 20%, rgba(20, 184, 166, 0.09) 0px, transparent 45%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 26px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .bento-card:hover {
-      border-color: rgba(16, 185, 129, 0.35);
+
+    .card:hover { border-color: var(--border-hover); }
+
+    /* Left Fixed Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
     }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--emerald-light);
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .sidebar h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .role-title {
+      color: var(--emerald-light);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 4px 0 12px;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .bio strong { color: #E2E8F0; font-weight: 600; }
+    .bio .cgpa { color: var(--emerald-light); }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 22px 0;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 12px;
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--emerald-light);
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .skill-tag {
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--emerald-light);
+    }
+
+    .skill-tag.neutral { color: #CBD5E1; }
+
+    .btn-primary {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--emerald);
+      color: #052E16;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--emerald-light); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--emerald); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 18px;
+    }
+
+    /* Main Right Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    /* Simulator */
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .sim-header h3 { font-size: 19px; font-weight: 700; }
+
+    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-obsidian);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--emerald);
+      color: #052E16;
+      border-color: var(--emerald);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      margin: 4px 0;
+    }
+
+    .kpi-val.white { color: #FFFFFF; }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .sim-body { grid-template-columns: 1fr; }
+    }
+
+    .chart-box, .feedback-box {
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feedback-box { border-color: rgba(16, 185, 129, 0.28); }
+
+    .bar-row { margin-top: 12px; }
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #CBD5E1;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
     .bar-fill {
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 0.4s ease;
     }
-  </style>
-</head>
-<body class="text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    .badge-green {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-light);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
 
-      <!-- LEFT FIXED PROFILE RAIL -->
-      <aside class="lg:col-span-4 lg:sticky lg:top-8 space-y-5">
-        <div class="bento-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-2xl shadow-black/40">
-          <!-- Status Pill -->
-          <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Open to Data & SDE Roles
-            </span>
-            <span class="text-xs font-mono text-slate-400">CSE '26</span>
-          </div>
+    .fb-text { font-size: 12.5px; color: #CBD5E1; margin-bottom: 10px; }
+    .fb-warn { font-size: 12.5px; color: var(--amber); margin-bottom: 14px; }
+    .fb-divider { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px; }
 
-          
-          <div class="space-y-2">
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Rubi Kumari</h1>
-            <p class="text-sm font-medium text-emerald-400">Data Science & Software Development</p>
-            <p class="text-sm text-slate-400 leading-relaxed pt-1">
-              B.Tech in Computer Science & Engineering at <span class="text-slate-200">Silicon Institute of Technology</span> (CGPA: <span class="font-mono text-emerald-300">8.38</span>). Building transparent, data-driven applications with Python, SQL, and Pandas.
-            </p>
-          </div>
+    /* 4-Metric Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
 
-          <!-- Quick Navigation -->
-          <nav class="hidden lg:flex flex-col space-y-1.5 border-y border-slate-800/90 py-4 text-sm font-medium">
-            <a href="#simulator" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
-              <span>01. Interactive WAS Simulator</span>
-              <span class="font-mono text-xs text-slate-500">→</span>
-            </a>
-            <a href="#metrics" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
-              <span>02. System Architecture & Metrics</span>
-              <span class="font-mono text-xs text-slate-500">→</span>
-            </a>
-            <a href="#case-study" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
-              <span>03. Problem-to-Solution Case Study</span>
-              <span class="font-mono text-xs text-slate-500">→</span>
-            </a>
-            <a href="#credentials" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
-              <span>04. Research & Leadership</span>
-              <span class="font-mono text-xs text-slate-500">→</span>
-            </a>
-          </nav>
+    @media (max-width: 760px) {
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
 
-          <!-- Core Data Toolkit (C/C++ Removed) -->
-          <div class="space-y-2.5">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Technical Toolkit</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-emerald-300">Python</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-emerald-300">SQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-teal-300">Pandas</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-slate-300">Excel</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-slate-300">Git & Linux</span>
-            </div>
-          </div>
+    .metric-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+    }
 
-          <!-- Primary Action Buttons -->
-          <div class="space-y-2.5 pt-1">
-            <a href="https://github.com" target="_blank"
-               class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
-              <span>View Project Source Code</span>
-              <span>↗</span>
-            </a>
-            <div class="grid grid-cols-2 gap-2.5">
-              <a href="https://github.com" target="_blank"
-                 class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/40 text-xs font-mono text-slate-200 transition">
-                GitHub Profile
-              </a>
-              <a href="mailto:kumari2002rubi3012@gmail.com"
-                 class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/40 text-xs font-mono text-slate-200 transition">
-                Email Me
-              </a>
-            </div>
-          </div>
+    .metric-num { font-size: 26px; font-weight: 800; color: var(--emerald-light); }
+    .metric-num.white { color: #FFFFFF; }
+    .metric-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
 
-          <p class="text-[11px] font-mono text-slate-500 text-center">
-            Jamshedpur, Jharkhand • kumari2002rubi3012@gmail.com
-          </p>
-        </div>
-      </aside>
+    /* Two-column grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
 
-      <!-- RIGHT BENTO WORKBENCH CANVAS -->
-      <main class="lg:col-span-8 space-y-6">
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
 
-        <!-- Header Bento Banner -->
-        <section class="bento-card rounded-3xl p-6 sm:p-8 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Flagship Data Science Project</span>
-            <span class="text-xs font-mono text-slate-400">Python • Pandas • Weighted Additive Scoring</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Smart Resume Analyser & Job Recommendation System
-          </h2>
-          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-            An explainable decision-support web application that parses unstructured PDF resumes, evaluates candidate readiness across a <span class="text-slate-200 font-medium">14-criteria Weighted Additive Scoring (WAS)</span> model, classifies profiles across 5 tech domains, and equips recruiters with interactive filtering charts.
-          </p>
-        </section>
-
-        <!-- INTERACTIVE ANALYTICS SIMULATOR BENTO TILE -->
-        <section id="simulator" class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-            <div>
-              <span class="text-xs font-mono text-teal-400 uppercase tracking-wider">Interactive Model Demo</span>
-              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Test the 14-Criteria WAS Engine</h3>
-            </div>
-            <!-- Profile Switcher Pills -->
-            <div class="flex flex-wrap gap-2">
-              <button onclick="loadProfile('ds')" id="pill-ds" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition">
-                Data Science
-              </button>
-              <button onclick="loadProfile('web')" id="pill-web" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#090D16] text-slate-400 border border-slate-800 hover:text-white transition">
-                Web Dev
-              </button>
-              <button onclick="loadProfile('uiux')" id="pill-uiux" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#090D16] text-slate-400 border border-slate-800 hover:text-white transition">
-                UI/UX
-              </button>
-            </div>
-          </div>
-
-          <!-- Top Metrics Row inside Simulator -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="rounded-2xl bg-[#090D16] border border-slate-800/90 p-4">
-              <p class="text-[11px] font-mono text-slate-400 uppercase">Composite WAS Score</p>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span id="sim-score" class="text-3xl font-extrabold font-mono text-emerald-400">88</span>
+    .card h4 { font-size: 17px; font-weight: 700; margin: 6px 0 8px; }
