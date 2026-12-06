@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rubi Kumari — Software & Data Portfolio</title>
+  <title>Rubi Kumari — Data Science & Software Portfolio</title>
   <script src="https://tailwindcss.com"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -15,6 +15,12 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            charcoal: '#111827',
+            emeraldAccent: '#10B981',
+            tealAccent: '#14B8A6'
           }
         }
       }
@@ -22,166 +28,148 @@
   </script>
   <style>
     body {
-      background-color: #09090b;
+      background-color: #090D16;
       background-image:
-        radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
-        radial-gradient(at 85% 30%, rgba(16, 185, 129, 0.08) 0px, transparent 45%);
+        radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 45%),
+        radial-gradient(at 90% 20%, rgba(20, 184, 166, 0.08) 0px, transparent 45%);
     }
-    .glass {
-      background: rgba(24, 24, 27, 0.65);
-      backdrop-filter: blur(16px);
+    .bento-card {
+      background-color: #111827;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .glass-hover:hover {
-      border-color: rgba(129, 140, 248, 0.35);
-      transform: translateY(-2px);
-      transition: all 0.25s ease;
+    .bento-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .bar-fill {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
-<body class="text-zinc-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body class="text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Floating Glass Navbar -->
-  <header class="sticky top-4 z-50 px-4">
-    <nav class="max-w-5xl mx-auto glass rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-black/40">
-      <a href="#" class="flex items-center gap-2.5 font-bold tracking-tight text-white">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Rubi Kumari</span>
-      </a>
-      <div class="hidden sm:flex items-center gap-7 text-sm font-medium text-zinc-400">
-        <a href="#case-study" class="hover:text-white transition">Case Study</a>
-        <a href="#architecture" class="hover:text-white transition">How It Works</a>
-        <a href="#about" class="hover:text-white transition">Background</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
-      </div>
-      <a href="https://github.com" target="_blank"
-         class="text-xs font-mono font-medium px-3.5 py-2 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 transition">
-        View Repo ↗
-      </a>
-    </nav>
-  </header>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-  <main class="max-w-5xl mx-auto px-6 pt-16 pb-24 space-y-28">
-
-    <!-- Hero Section -->
-    <section class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-mono text-indigo-300">
-          <span>B.Tech CSE '26 • Silicon Institute of Technology</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
-          Designing <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-300">transparent systems</span> for smarter hiring.
-        </h1>
-
-        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
-          Hi, I'm <strong class="text-zinc-200 font-semibold">Rubi Kumari</strong>—a Software Development & Data Analysis enthusiast building practical Python, SQL, and data-driven web applications that turn raw documents into clear decisions.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#case-study" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition">
-            Explore Case Study ↓
-          </a>
-          <a href="https://github.com" target="_blank" class="px-5 py-3 rounded-xl glass hover:bg-zinc-800/80 text-sm font-medium text-zinc-200 transition">
-            GitHub Profile
-          </a>
-          <a href="mailto:kumari2002rubi3012@gmail.com" class="px-5 py-3 rounded-xl glass hover:bg-zinc-800/80 text-sm font-medium text-zinc-200 transition">
-            Email Me
-          </a>
-        </div>
-      </div>
-
-      <!-- Interactive UI Preview Mockup Card -->
-      <div class="lg:col-span-5">
-        <div class="glass rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
-          <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-            </div>
-            <span class="text-xs font-mono text-zinc-400">was_scorer.py • Live Preview</span>
+      <!-- LEFT FIXED PROFILE RAIL -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-8 space-y-5">
+        <div class="bento-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-2xl shadow-black/40">
+          <!-- Status Pill -->
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Open to Data & SDE Roles
+            </span>
+            <span class="text-xs font-mono text-slate-400">CSE '26</span>
           </div>
 
+          
           <div class="space-y-2">
-            <div class="flex justify-between text-xs font-mono">
-              <span class="text-zinc-400">Detected Track</span>
-              <span class="text-emerald-400 font-semibold">Data Science (92% Match)</span>
-            </div>
-            <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-              <div class="h-full w-[92%] bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
-              <p class="text-[11px] font-mono text-zinc-400">WAS SCORE</p>
-              <p class="text-2xl font-bold text-white mt-0.5">86<span class="text-sm text-zinc-500">/100</span></p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
-              <p class="text-[11px] font-mono text-zinc-400">SCREENING TIME</p>
-              <p class="text-2xl font-bold text-emerald-400 mt-0.5">-60%</p>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-2xl bg-indigo-950/30 border border-indigo-500/20 space-y-1.5">
-            <p class="text-xs font-semibold text-indigo-300">Skill-Gap Recommendation</p>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Strong Python, SQL & Pandas foundation. Suggested next step: <span class="text-zinc-200">Build automated data pipelines</span>.
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Rubi Kumari</h1>
+            <p class="text-sm font-medium text-emerald-400">Data Science & Software Development</p>
+            <p class="text-sm text-slate-400 leading-relaxed pt-1">
+              B.Tech in Computer Science & Engineering at <span class="text-slate-200">Silicon Institute of Technology</span> (CGPA: <span class="font-mono text-emerald-300">8.38</span>). Building transparent, data-driven applications with Python, SQL, and Pandas.
             </p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Flagship Project Case Study -->
-    <section id="case-study" class="space-y-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-800/80 pb-6">
-        <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-indigo-400">Featured Case Study</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Smart Resume Analyser & Job Recommender</h2>
-        </div>
-        <a href="https://github.com" target="_blank"
-           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600/30 text-sm font-medium transition w-fit">
-          <span>Inspect Source Code</span>
-          <span>↗</span>
-        </a>
-      </div>
+          <!-- Quick Navigation -->
+          <nav class="hidden lg:flex flex-col space-y-1.5 border-y border-slate-800/90 py-4 text-sm font-medium">
+            <a href="#simulator" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
+              <span>01. Interactive WAS Simulator</span>
+              <span class="font-mono text-xs text-slate-500">→</span>
+            </a>
+            <a href="#metrics" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
+              <span>02. System Architecture & Metrics</span>
+              <span class="font-mono text-xs text-slate-500">→</span>
+            </a>
+            <a href="#case-study" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
+              <span>03. Problem-to-Solution Case Study</span>
+              <span class="font-mono text-xs text-slate-500">→</span>
+            </a>
+            <a href="#credentials" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-emerald-400 transition">
+              <span>04. Research & Leadership</span>
+              <span class="font-mono text-xs text-slate-500">→</span>
+            </a>
+          </nav>
 
-      <!-- Problem -> Solution Bento Grid -->
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="glass glass-hover rounded-3xl p-7 space-y-3">
-          <span class="inline-block px-3 py-1 rounded-lg bg-rose-500/10 text-rose-300 text-xs font-mono">01 / THE PROBLEM</span>
-          <h3 class="text-xl font-bold text-white">Opaque rejections & slow manual screening</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Applicants rarely learn why automated systems reject their resumes, while recruiters spend hours manually reading unstructured PDFs to match candidates to open roles.
+          <!-- Core Data Toolkit (C/C++ Removed) -->
+          <div class="space-y-2.5">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Technical Toolkit</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-emerald-300">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-emerald-300">SQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-teal-300">Pandas</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-slate-300">Excel</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-xs font-mono text-slate-300">Git & Linux</span>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="space-y-2.5 pt-1">
+            <a href="https://github.com" target="_blank"
+               class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+              <span>View Project Source Code</span>
+              <span>↗</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="https://github.com" target="_blank"
+                 class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/40 text-xs font-mono text-slate-200 transition">
+                GitHub Profile
+              </a>
+              <a href="mailto:kumari2002rubi3012@gmail.com"
+                 class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/40 text-xs font-mono text-slate-200 transition">
+                Email Me
+              </a>
+            </div>
+          </div>
+
+          <p class="text-[11px] font-mono text-slate-500 text-center">
+            Jamshedpur, Jharkhand • kumari2002rubi3012@gmail.com
           </p>
         </div>
+      </aside>
 
-        <div class="glass glass-hover rounded-3xl p-7 space-y-3">
-          <span class="inline-block px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs font-mono">02 / THE SOLUTION</span>
-          <h3 class="text-xl font-bold text-white">Explainable scoring & recruiter analytics</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Built an AI-powered web application using Python and Pandas that parses PDFs, scores candidates across 14 weighted criteria, recommends upskilling paths, and visualizes applicant pools.
+      <!-- RIGHT BENTO WORKBENCH CANVAS -->
+      <main class="lg:col-span-8 space-y-6">
+
+        <!-- Header Bento Banner -->
+        <section class="bento-card rounded-3xl p-6 sm:p-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Flagship Data Science Project</span>
+            <span class="text-xs font-mono text-slate-400">Python • Pandas • Weighted Additive Scoring</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Smart Resume Analyser & Job Recommendation System
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+            An explainable decision-support web application that parses unstructured PDF resumes, evaluates candidate readiness across a <span class="text-slate-200 font-medium">14-criteria Weighted Additive Scoring (WAS)</span> model, classifies profiles across 5 tech domains, and equips recruiters with interactive filtering charts.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <!-- Interactive Feature Switcher -->
-      <div id="architecture" class="glass rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap gap-2 border-b border-zinc-800 pb-4" id="tab-buttons">
-          <button onclick="switchTab('parsing')" id="btn-parsing" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">
-            1. Structured PDF Parsing
-          </button>
-          <button onclick="switchTab('scoring')" id="btn-scoring" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-zinc-400 hover:text-white transition">
-            2. 14-Criteria WAS Model
-          </button>
-          <button onclick="switchTab('matching')" id="btn-matching" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-zinc-400 hover:text-white transition">
-            3. 5-Domain Classification
-          </button>
-          <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-zinc-400 hover:text-white transition">
-            4. Recruiter Dashboard
-          </button>
-        </div>
+        <!-- INTERACTIVE ANALYTICS SIMULATOR BENTO TILE -->
+        <section id="simulator" class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+            <div>
+              <span class="text-xs font-mono text-teal-400 uppercase tracking-wider">Interactive Model Demo</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Test the 14-Criteria WAS Engine</h3>
+            </div>
+            <!-- Profile Switcher Pills -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="loadProfile('ds')" id="pill-ds" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition">
+                Data Science
+              </button>
+              <button onclick="loadProfile('web')" id="pill-web" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#090D16] text-slate-400 border border-slate-800 hover:text-white transition">
+                Web Dev
+              </button>
+              <button onclick="loadProfile('uiux')" id="pill-uiux" class="profile-pill px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#090D16] text-slate-400 border border-slate-800 hover:text-white transition">
+                UI/UX
+              </button>
+            </div>
+          </div>
 
-        <div id="tab-content" class="min-h-[120px] flex flex-col justify-center">
+          <!-- Top Metrics Row inside Simulator -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-[#090D16] border border-slate-800/90 p-4">
+              <p class="text-[11px] font-mono text-slate-400 uppercase">Composite WAS Score</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="sim-score" class="text-3xl font-extrabold font-mono text-emerald-400">88</span>
